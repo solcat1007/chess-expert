@@ -1,7 +1,7 @@
 {
   "name": "国际象棋局面诊断专家系统",
-  "description": "基于 MYCIN 置信度的局面评估推理 · 20+ 产生式规则",
-  "version": "2.1",
+  "description": "基于 MYCIN 置信度的局面评估推理 · 28 条产生式规则",
+  "version": "2.2",
   "author": "SOLCAT Expert Systems Lab",
   "rules": [
     {
@@ -1017,6 +1017,391 @@
       "tags": [
         "进阶方案",
         "CH-20"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CH-21",
+      "name": "对王技术",
+      "conditions": [
+        {
+          "key": "局面",
+          "op": "contains",
+          "value": "残局",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "子力",
+          "op": "contains",
+          "value": "均势",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "对王技术",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:对王技术",
+          "value": "对王技术",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CH-21",
+          "value": "王兵残局的核心是对王（opposition）：谁掌握对王谁赢关键兵残局。逼近对方王时保持对王位置逼其让路，占住第 5/6 横线关键格后胜势已定。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 27,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "CH-21"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CH-22",
+      "name": "底线弱点",
+      "conditions": [
+        {
+          "key": "局面",
+          "op": "contains",
+          "value": "中局",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "王安全",
+          "op": "contains",
+          "value": "安全",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "底线安全",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:底线安全",
+          "value": "底线安全",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CH-22",
+          "value": "王完成易位后第一横线仍是软肋，谨防底线杀；适时挺 h/g 兵开『气窗』，盯住对方后+车组合动向，易位后不要立即把王前屏障当攻击资源。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 21,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "CH-22"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CH-23",
+      "name": "轻子取舍",
+      "conditions": [
+        {
+          "key": "局面",
+          "op": "contains",
+          "value": "残局",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "子力差",
+          "op": "<=",
+          "value": 0,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "轻子取舍",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:轻子取舍",
+          "value": "轻子取舍",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CH-23",
+          "value": "残局中马象各有所长：封闭兵链留马（跳跃灵活），开放局面留象（远程斜线）；同色格象是经典和棋资源，劣势时可主动兑成理论和棋。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "CH-23"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CH-24",
+      "name": "求和策略",
+      "conditions": [
+        {
+          "key": "局面",
+          "op": "contains",
+          "value": "残局",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "子力",
+          "op": "contains",
+          "value": "劣势",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "求和策略",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:求和策略",
+          "value": "求和策略",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CH-24",
+          "value": "劣势残局的求和三资源：长将、同色格象或堡垒（fortress）、兑光重子进入理论和棋；防守时子力贴身护卫王前，尽量减少对方的进攻面。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "CH-24"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CH-25",
+      "name": "后早出风险",
+      "conditions": [
+        {
+          "key": "局面",
+          "op": "contains",
+          "value": "开局",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "回合",
+          "op": "<=",
+          "value": 6,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "后早出风险",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:后早出风险",
+          "value": "后早出风险",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CH-25",
+          "value": "开局过早出动后易被轻子追击浪费步数并暴露目标；对方后早出时正常出轻子顺带攻击其后即可赚得 tempo，不要贸然弃子强攻。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.84,
+      "priority": 21,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "CH-25"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CH-26",
+      "name": "兵突破",
+      "conditions": [
+        {
+          "key": "局面",
+          "op": "contains",
+          "value": "中局",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "子力",
+          "op": "contains",
+          "value": "均势",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "兵突破",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:兵突破",
+          "value": "兵突破",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CH-26",
+          "value": "僵持局面寻找兵突破（breakthrough）：挺进 d4-d5 或 f4-f5 撬动对方阵型，兑掉关键防守子后打开线路；突破前先算清对方是否握有反突破。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.83,
+      "priority": 19,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "CH-26"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CH-27",
+      "name": "杀王技术",
+      "conditions": [
+        {
+          "key": "局面",
+          "op": "contains",
+          "value": "残局",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "子力",
+          "op": "contains",
+          "value": "优势",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "杀王技术",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:杀王技术",
+          "value": "杀王技术",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CH-27",
+          "value": "多子优势残局按『限制、逼近、收割』三步走：双车阶梯杀、后+车杀网都是必会套路；注意 50 步规则与逼和陷阱，一步缓着就可能丢掉胜局。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 30,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "CH-27"
       ],
       "fire_count": 0
     },

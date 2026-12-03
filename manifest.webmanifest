@@ -1,1 +1,1 @@
-{"name":"国际象棋局面诊断专家系统","short_name":"国际象棋诊断","description":"基于 MYCIN 置信度的局面评估推理 · 20+ 产生式规则","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#0f1218","theme_color":"#94a3b8","lang":"zh-CN","icons":[]}
+{"name":"国际象棋局面诊断专家系统","short_name":"国际象棋诊断","description":"基于 MYCIN 置信度的局面评估推理 · 28 条产生式规则","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#0f1218","theme_color":"#94a3b8","lang":"zh-CN","icons":[]}
